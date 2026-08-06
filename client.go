@@ -181,7 +181,7 @@ func (c *client) do(req *http.Request, result any) (arResponse, error) {
 	}
 
 	if len(respData.Errors) > 0 {
-		return arResponse{}, fmt.Errorf("got errors: HTTP %d: %+v", resp.StatusCode, respData.Errors)
+    	return arResponse{}, fmt.Errorf("got errors: HTTP %d: %s", resp.StatusCode, string(respData.Errors))
 	}
 
 	if len(respData.Data) > 0 && result != nil {

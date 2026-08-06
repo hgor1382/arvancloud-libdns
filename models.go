@@ -237,11 +237,15 @@ func (r arDNSRecord) toLibDNSRecord(zone string) (libdns.Record, error) {
 func arvancloudRecord(r libdns.Record) (arDNSRecord, error) {
 
 	rr := r.RR()
+	ttl := int(rr.TTL.Seconds())
+	if ttl == 0 {
+		ttl = 120 //default value of arvan dns ttl
+	}
 	arRec := arDNSRecord{
 		// ID:   r.ID,
 		Name: rr.Name,
 		Type: strings.ToLower(rr.Type),
-		TTL:  int(rr.TTL.Seconds()),
+		TTL:  ttl,
 	}
 	switch rec := r.(type) {
 	case libdns.Address:
@@ -305,7 +309,7 @@ func decodeValue(input any, target any) error {
 type arResponse struct {
 	Data    json.RawMessage `json:"data,omitempty"`
 	Status  bool            `json:"status,omitempty"`
-	Errors  []string        `json:"errors,omitempty"`
+	Errors  json.RawMessage `json:"errors,omitempty"`
 	Message string          `json:"message,omitempty"`
 	Links   *arLinks        `json:"links,omitempty"`
 	Meta    *arMeta         `json:"meta,omitempty"`
